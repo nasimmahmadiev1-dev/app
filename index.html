@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A1C3F">
+<title>Бурда Расон</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Бурда Расон">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+  html,body{margin:0;height:100%;background:#F2F4F9;overflow:hidden}
+  iframe{position:fixed;inset:0;border:0;width:100%;height:100%;display:block}
+  #splash{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff;transition:opacity .45s;font:600 14px system-ui,sans-serif;color:#67708A}
+  #splash img{width:120px;animation:p 1.2s ease-in-out infinite}
+  #splash.hide{opacity:0;pointer-events:none}
+  @keyframes p{50%{transform:scale(.94);opacity:.7}}
+  #err{display:none;text-align:center;padding:0 30px}
+  #err button{margin-top:12px;padding:12px 20px;border:0;border-radius:12px;background:#F25A0A;color:#fff;font-weight:800}
+</style>
+</head>
+<body>
+<div id="splash"><img src="icon-512.png" alt="Бурда Расон"><span id="msg">Бурда Расон</span>
+  <div id="err">Нет интернета или приложение недоступно.<br><button onclick="location.reload()">Попробовать снова</button></div></div>
+<iframe id="app" title="Бурда Расон" allow="clipboard-write"></iframe>
+<script>
+  // ↓↓↓ ВСТАВЬТЕ СЮДА ССЫЛКУ ВЕБ-ПРИЛОЖЕНИЯ (заканчивается на /exec) ↓↓↓
+  const APP_URL = 'ВСТАВЬТЕ_ССЫЛКУ_СЮДА';
+  // ↑↑↑ ничего больше менять не нужно ↑↑↑
+
+  const f = document.getElementById('app'), sp = document.getElementById('splash');
+  f.onload = () => setTimeout(() => sp.classList.add('hide'), 300);
+  if (!/^https:\/\/script\.google\.com\/.+\/exec/.test(APP_URL)) {
+    document.getElementById('msg').textContent = 'Приложение ещё не подключено. Вставьте ссылку /exec в файл index.html.';
+    throw new Error('нет ссылки');
+  }
+  f.src = APP_URL;
+  setTimeout(() => { if (!sp.classList.contains('hide')) { document.getElementById('err').style.display = 'block'; document.getElementById('msg').style.display = 'none'; } }, 25000);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
